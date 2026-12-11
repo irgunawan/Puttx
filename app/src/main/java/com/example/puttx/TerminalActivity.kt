@@ -64,13 +64,11 @@ class TerminalActivity : AppCompatActivity() {
         when (connectionType) {
             "SSH" -> promptSshCredentials(host, port, keyPath)
             "Telnet" -> {
-                appendText("Connecting via Telnet to $host:$port...
-")
+                appendText("Connecting via Telnet to $host:$port...\n")
                 connectSocket(host, port, isTelnet = true)
             }
             else -> {
-                appendText("Connecting via Raw Socket to $host:$port...
-")
+                appendText("Connecting via Raw Socket to $host:$port...\n")
                 connectSocket(host, port, isTelnet = false)
             }
         }
@@ -108,8 +106,7 @@ class TerminalActivity : AppCompatActivity() {
             .setPositiveButton("Login") { _, _ ->
                 val user = etUser.text.toString().trim()
                 val secret = etSecret.text.toString()
-                appendText("login as: $user
-")
+                appendText("login as: $user\n")
                 connectSsh(host, port, user, secret, if (hasKey) keyPath else null)
             }
             .setNegativeButton("Cancel") { _, _ -> finish() }
@@ -155,9 +152,7 @@ class TerminalActivity : AppCompatActivity() {
                     }
                 }
             } catch (e: Exception) {
-                appendText("
-[Puttx SSH Error]: ${e.message}
-")
+                appendText("\n[Puttx SSH Error]: ${e.message}\n")
             }
         }
     }
@@ -184,13 +179,9 @@ class TerminalActivity : AppCompatActivity() {
                         appendText(String(buffer, 0, bytesRead))
                     }
                 }
-                appendText("
-[Connection closed by remote host]
-")
+                appendText("\n[Connection closed by remote host]\n")
             } catch (e: Exception) {
-                appendText("
-[Puttx ${if (isTelnet) "Telnet" else "Raw"} Error]: ${e.message}
-")
+                appendText("\n[Puttx ${if (isTelnet) "Telnet" else "Raw"} Error]: ${e.message}\n")
             }
         }
     }
@@ -224,9 +215,7 @@ class TerminalActivity : AppCompatActivity() {
     }
 
     private fun sendCommand() {
-        val lineEnding = if (connectionType == "Telnet") "
-" else "
-"
+        val lineEnding = if (connectionType == "Telnet") "\r\n" else "\n"
         val cmd = etCommand.text.toString() + lineEnding
         etCommand.text.clear()
         if (connectionType != "SSH") {
@@ -241,9 +230,7 @@ class TerminalActivity : AppCompatActivity() {
                 outputStream?.write(bytes)
                 outputStream?.flush()
             } catch (e: Exception) {
-                appendText("
-[Send Error]: ${e.message}
-")
+                appendText("\n[Send Error]: ${e.message}\n")
             }
         }
     }
