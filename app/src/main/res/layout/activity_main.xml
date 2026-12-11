@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/putty_bg_gray"
+    android:orientation="vertical">
+
+    <!-- Classic Windows Title Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:background="@color/putty_title_blue"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Puttx Configuration"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@color/putty_bg_gray"
+            android:gravity="center"
+            android:text="X"
+            android:textColor="#000000"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Main Split Body -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <!-- Left Panel: Category Tree -->
+        <LinearLayout
+            android:layout_width="120dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingEnd="6dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Category:"
+                android:textColor="#000000"
+                android:textSize="12sp" />
+
+            <ListView
+                android:id="@+id/lvCategories"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="4dp"
+                android:background="#FFFFFF"
+                android:divider="@null"
+                android:padding="4dp" />
+        </LinearLayout>
+
+        <!-- Right Panel: Basic Options -->
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Basic options for your Puttx session"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <!-- Box 1: Destination -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/putty_box_border"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Specify the destination you want to connect to"
+                        android:textColor="#000000"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="3"
+                            android:orientation="vertical"
+                            android:paddingEnd="6dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Host Name (or IP address)"
+                                android:textColor="#000000"
+                                android:textSize="11sp" />
+
+                            <EditText
+                                android:id="@+id/etHost"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
+                                android:layout_marginTop="2dp"
+                                android:background="#FFFFFF"
+                                android:hint="192.168.1.1"
+                                android:inputType="textUri"
+                                android:paddingHorizontal="6dp"
+                                android:textColor="#000000"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Port"
+                                android:textColor="#000000"
+                                android:textSize="11sp" />
+
+                            <EditText
+                                android:id="@+id/etPort"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
+                                android:layout_marginTop="2dp"
+                                android:background="#FFFFFF"
+                                android:inputType="number"
+                                android:paddingHorizontal="6dp"
+                                android:text="22"
+                                android:textColor="#000000"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Connection Type Radio -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Connection type:"
+                        android:textColor="#000000"
+                        android:textSize="11sp" />
+
+                    <RadioGroup
+                        android:id="@+id/rgConnectionType"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbRaw"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:text="Raw"
+                            android:textColor="#000000"
+                            android:textSize="11sp" />
+
+                        <RadioButton
+                            android:id="@+id/rbTelnet"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:text="Telnet"
+                            android:textColor="#000000"
+                            android:textSize="11sp" />
+
+                        <RadioButton
+                            android:id="@+id/rbSsh"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:checked="true"
+                            android:text="SSH"
+                            android:textColor="#000000"
+                            android:textSize="11sp" />
+                    </RadioGroup>
+
+                    <!-- SSH Private Key (Optional) -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Private Key (.pem / .ppk - SSH only):"
+                        android:textColor="#000000"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/etKeyPath"
+                            android:layout_width="0dp"
+                            android:layout_height="32dp"
+                            android:layout_weight="1"
+                            android:background="#FFFFFF"
+                            android:hint="/storage/emulated/0/Download/id_rsa.pem"
+                            android:paddingHorizontal="6dp"
+                            android:textColor="#000000"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/btnPickKey"
+                            android:layout_width="68dp"
+                            android:layout_height="32dp"
+                            android:layout_marginStart="4dp"
+                            android:backgroundTint="@color/putty_bg_gray"
+                            android:padding="0dp"
+                            android:text="Browse"
+                            android:textAllCaps="false"
+                            android:textColor="#000000"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Box 2: Saved Sessions -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/putty_box_border"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Load, save or delete a stored session"
+                        android:textColor="#000000"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Saved Sessions"
+                        android:textColor="#000000"
+                        android:textSize="11sp" />
+
+                    <EditText
+                        android:id="@+id/etSessionName"
+                        android:layout_width="match_parent"
+                        android:layout_height="32dp"
+                        android:layout_marginTop="2dp"
+                        android:background="#FFFFFF"
+                        android:hint="Default Settings"
+                        android:paddingHorizontal="6dp"
+                        android:textColor="#000000"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <ListView
+                            android:id="@+id/lvSavedSessions"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="#FFFFFF"
+                            android:padding="4dp" />
+
+                        <LinearLayout
+                            android:layout_width="76dp"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:paddingStart="6dp">
+
+                            <Button
+                                android:id="@+id/btnLoad"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
+                                android:backgroundTint="@color/putty_bg_gray"
+                                android:text="Load"
+                                android:textAllCaps="false"
+                                android:textColor="#000000"
+                                android:textSize="11sp" />
+
+                            <Button
+                                android:id="@+id/btnSave"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
+                                android:layout_marginTop="4dp"
+                                android:backgroundTint="@color/putty_bg_gray"
+                                android:text="Save"
+                                android:textAllCaps="false"
+                                android:textColor="#000000"
+                                android:textSize="11sp" />
+
+                            <Button
+                                android:id="@+id/btnDelete"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
+                                android:layout_marginTop="4dp"
+                                android:backgroundTint="@color/putty_bg_gray"
+                                android:text="Delete"
+                                android:textAllCaps="false"
+                                android:textColor="#000000"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- Bottom Action Bar (Open / Cancel) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <Button
+            android:id="@+id/btnOpen"
+            android:layout_width="88dp"
+            android:layout_height="36dp"
+            android:backgroundTint="@color/putty_bg_gray"
+            android:text="Open"
+            android:textAllCaps="false"
+            android:textColor="#000000"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnCancel"
+            android:layout_width="88dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:backgroundTint="@color/putty_bg_gray"
+            android:text="Cancel"
+            android:textAllCaps="false"
+            android:textColor="#000000"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

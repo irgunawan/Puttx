@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="putty_bg_gray">#D4D0C8</color>
+    <color name="putty_border_dark">#808080</color>
+    <color name="putty_border_light">#FFFFFF</color>
+    <color name="putty_title_blue">#0A246A</color>
+    <color name="terminal_bg">#000000</color>
+    <color name="terminal_text">#C0C0C0</color>
+    <color name="terminal_cursor">#00FF00</color>
+</resources>
